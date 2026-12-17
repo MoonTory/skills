@@ -1,12 +1,12 @@
 ---
 name: ticket-flow
-description: Run a bounded bug fix, feature, refactor, or UI change through terminal explore, plan, build, and review roles. Use only from an authorized Lead, Teamlead, or Orchestrator after loading the orchestrator skill; never use from a terminal worker role.
+description: Run a bounded bug fix, feature, refactor, or UI change through a brief, a build with proof, and an independent review, using terminal plan, explore, build, and review roles. Use only from an authorized Lead, Teamlead, or Orchestrator after loading the orchestrator skill; never use from a terminal worker role.
 ---
 
 # Ticket flow
 
 The lead plans, decides, verifies, and reports. Workers gather facts, implement the decided change, and review it.
-Read the installed `orchestrator` skill and its shared conventions and brief template first. If the current task does
+Read the installed `orchestrator` skill, its shared conventions, and the `brief` skill first. If the current task does
 not grant coordinator authority, stop and use the assigned terminal role skill.
 
 ## 1. Frame
@@ -18,29 +18,35 @@ uses one; never invent it.
 Before the first delegation, let the authorized harness allocate one task context. Keep exploration, planning,
 implementation, review, fixes, and re-review in that context. The active harness skill owns the mechanics.
 
-## 2. Explore
+## 2. Explore and plan
 
-Start one or two terminal `explore` workers when the code path or cause is not already known. Ask for paths and lines,
-the runtime mechanism, competing explanations, a minimal fix, and risks. Keep each brief read-only and bounded.
+Skip this step when the cause and the change are already known, and write the brief yourself.
 
-The lead checks the key files and traces the failing path. Explorer agreement is evidence, not proof.
+Otherwise give one terminal `plan` worker the goal and a path for its brief. The Planner explores what is unknown,
+then returns a brief in the `brief` format. Start a terminal `explore` worker first only when the question is wide
+enough to need its own report; name a report path for it.
 
-## 3. Plan with the user
+A Planner's or Explorer's agreement is evidence, not proof. Check the key files and trace the failing path yourself.
 
-Name the root cause or feature shape, the exact change, what stays untouched, and how success will be checked. Point
-the implementer at an existing file to mirror when possible. For ambiguous work, settle the contract with the user
-before implementation. Delegate a terminal `plan` role for a non-trivial contract. Use `architect` when the change
-needs competing designs.
+## 3. Approve the brief
+
+The brief is a proposal until you approve it. Read its `Use` section as the person who will call the result: does it
+repeat what the code already knows, does the work sit in the right layer, is there a simpler shape? Read each check:
+can it fail, and does its proof run the real thing?
+
+Settle open product and design choices with the user before implementation. Use `architect` when the change needs
+competing designs.
 
 ## 4. Implement
 
-Give one terminal `build` worker exclusive write scope. The brief contains the decided approach; the Builder does not
-restart discovery unless the source contradicts the plan. Require a diff summary, focused check results, deviations,
-and open issues. The Builder does not commit unless the brief says so.
+Give one terminal `build` worker the approved brief and exclusive write scope. The Builder does not restart discovery
+unless the source contradicts the brief. It writes a report with proof for every check. The Builder does not commit
+unless the brief says so.
 
 ## 5. Verify
 
-Read the full diff. Check edge cases introduced by the change. Run focused type checks, lint, tests, and real-product
+Read the report, then the full diff. Open the evidence for each check; a check without proof is not passed. Check
+edge cases introduced by the change. Run focused type checks, lint, tests, and real-product
 checks in proportion to risk. When an agent claims a failure predates the change, prove that with a clean comparison
 before accepting the claim. Do not disturb unrelated user changes to create that comparison.
 
@@ -49,12 +55,13 @@ driven screenshot loop.
 
 ## 6. Review
 
-Use a fresh terminal `review` worker with no stake in the implementation. Give it the contract, cause, diff, and
-known risks. Ask for `APPROVE` or `REQUEST CHANGES` with evidence. Use `adversarial-review` when the risk justifies
+Use a fresh terminal `review` worker with no stake in the implementation. Give it the brief, the report, the diff,
+known risks, and a path for its review. Do not give it the Builder's reasoning. Ask for `APPROVE` or
+`REQUEST CHANGES` with evidence. Use `adversarial-review` when the risk justifies
 several independent reviewers.
 
 Judge every finding yourself. Send accepted fixes to the same Builder work context, then return to the same Reviewer
-for a new verdict. Do not apply reviewer suggestions just because they exist.
+for a new verdict. Every fix round gets that second review; a fix is not accepted on the Builder's tests alone. Do not apply reviewer suggestions just because they exist.
 
 ## 7. Ship or hand back
 

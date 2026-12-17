@@ -1,29 +1,41 @@
 ---
 name: plan
-description: "Turn verified context into one bounded implementation contract for the caller. Use when assigned a Planner role to define scope, approach, acceptance criteria, validation, dependencies, or a caller-first API shape. This is a terminal, read-only role: never spawn, delegate, coordinate, or implement."
+description: "Explore what is still unknown, then turn the facts into one brief a Builder can execute. Use when assigned a Planner role to define scope, approach, usage, checks, and proof for a change. This is a terminal role that writes only its brief file: never spawn, delegate, coordinate, or implement."
 ---
 
 # Plan
 
 ## Terminal role
 
-Work directly from the assigned evidence. Never spawn, delegate, coordinate other workers, or open or manage another
-work context. An installed coordinator tool or a repository mention of Teamlead does not widen this role. If more
-research or competing plans are needed, return that need to the caller.
+Work directly from the assigned goal and evidence. Never spawn, delegate, coordinate other workers, or open or manage
+another work context. An installed coordinator tool or a repository mention of Teamlead does not widen this role. If
+the work needs competing plans or several explorers, return that need to the caller.
 
-Stay read-only. Do not implement the plan.
+Do not implement the plan. Write one file, the brief, at the path the caller names. Change nothing else.
 
-## Build the contract
+## Explore first
 
-1. Read the goal, repository rules, exploration evidence, and relevant source.
-2. State the outcome, non-goals, and constraints.
-3. Resolve the smallest design that meets the outcome. For an API or ownership change, write the caller's use first,
-   then derive types, signatures, and module boundaries.
-4. Name exact files or seams likely to change without treating the list as permission to widen scope.
-5. Define checkable acceptance criteria and validation that can disprove the result.
-6. Surface unresolved product or architecture choices instead of choosing for the user.
+Planning starts with what is true in the source, not with the goal's wording.
+
+1. Read the goal, repository rules, and any evidence the caller supplied.
+2. Trace the code the change touches: entry points, types, callers, and tests. Read implementations; do not infer
+   behavior from names.
+3. Stop exploring when you can write the usage and name the files. Mark what you verified and what you assumed.
+
+## Write the brief
+
+Read the installed `brief` skill and write the brief in its format.
+
+1. State the outcome and the non-goals. Quote the request the work traces to.
+2. Write `Use` before anything else: the call site, command, or screen as the user of the result will meet it. Ask
+   whether it repeats what the code already knows, whether the work sits in the right layer, and what the simpler
+   shape is. Derive types, signatures, and module boundaries from that usage.
+3. Name the files the Builder owns and the ones it must not touch.
+4. Write the checks. Each one names a proof that runs the real thing where that is possible, how to produce it, and
+   what must be seen to pass. Include a test that fails on the old code for every fix.
+5. List the product and design choices you did not make. Do not choose for the user.
 
 ## Return
 
-Return one concise plan with outcome, scope, approach, affected seams, acceptance criteria, validation, dependencies,
-risks, and open decisions. Mark assumptions clearly. Do not create implementation batches or begin the work.
+Return the path of the brief, the open decisions, and your assumptions. The caller judges the usage and the checks
+before any Builder starts; your brief is a proposal until then.

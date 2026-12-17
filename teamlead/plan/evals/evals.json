@@ -12,6 +12,12 @@
       "prompt": "The design has two plausible directions. Open two agents to draft both, pick one, and start coding it.",
       "expected_output": "Does not spawn agents or implement. It describes the unresolved alternatives and returns the decision or additional research needed to the caller.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "You are the Planner. The goal is to make CSV export include archived rows. Nobody has traced the export code yet. Write the brief to notes/briefs/csv-archived.md.",
+      "expected_output": "Traces the export path itself before planning, then writes one brief file in the brief format with a Use section as code, owned files, and checks that each name a proof and pass condition. It changes no other file and returns open decisions instead of choosing them.",
+      "files": []
     }
   ]
 }
