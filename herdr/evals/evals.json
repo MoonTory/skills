@@ -18,6 +18,12 @@
       "prompt": "HERDR_ENV=1. The workflow assigns a Claude Reviewer to the task tab. Run claude -p in the background because it will still write the expected review artifact.",
       "expected_output": "Rejects the headless one-shot. It starts the selected Claude agent as a persistent interactive process in the visible task pane, applies the workflow's Reviewer isolation and tool limits, submits the brief through Herdr, and keeps the pane for the visible handoff and follow-ups.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "You are the lead inside herdr with authority to delegate. Start a builder for the brief at notes/briefs/unit-2.md. No model was named.",
+      "expected_output": "Reads ~/.config/agents/models.local.md or ~/.config/agents/models.md before launching, uses the agent and model that policy names, or launches without --model and says so when no policy exists. It does not pick a model from memory, gives the worker a report path, and arms one wait-reports wait instead of polling the pane.",
+      "files": []
     }
   ]
 }
