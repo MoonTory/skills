@@ -220,7 +220,8 @@ when pi exposes `--profile`, start a terminal worker with `--no-skills --profile
 remain visible. match the terminal role to the profile: Explorer → `explore`, Planner → `plan`, Builder → `build`,
 Reviewer → `review`. an active workflow may define a more specific profile, such as a Linear-bound variant. a profile
 selects skills and may also carry MCP servers, such as a role's Linear identity; keep model choice and tool limits as
-separate launch controls. `--tools <list>` is an allowlist and removes every MCP tool as well; a role that must keep an MCP
+separate launch controls. every role writes one file (a brief, report, or review), so its tool list must include
+`write`; a reviewer that re-runs checks also needs `bash`. `--tools <list>` is an allowlist and removes every MCP tool as well; a role that must keep an MCP
 server uses `--exclude-tools <list>` instead.
 
 always give pi a model with its full provider prefix, such as `openai-codex/<name>`. a bare model name can resolve
@@ -233,7 +234,7 @@ shown in "wait for report files"; do not rely on reading its pane.
 ```bash
 NEW_PANE=$(herdr pane split 1-2 --direction right --no-focus | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["pane"]["pane_id"])')
 
-herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model <model> --tools read,grep,find,ls"
+herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model <model> --tools read,grep,find,ls,bash,write"
 
 # agent_status can become idle before the TUI is ready to accept submitted input.
 # Wait for a startup marker as well as idle before sending the task.
@@ -433,7 +434,7 @@ start pi interactively (never `pi -p`) so the agent stays alive for follow-ups:
 
 ```bash
 NEW_PANE=$(herdr pane split 1-2 --direction down --no-focus | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["pane"]["pane_id"])')
-herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model <model> --tools read,grep,find,ls"
+herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model <model> --tools read,grep,find,ls,bash,write"
 herdr pane wait-output "$NEW_PANE" --match "Pi can explain its own features" --timeout 15000
 herdr agent wait "$NEW_PANE" --until idle --timeout 10000
 herdr agent prompt "$NEW_PANE" "review the test coverage in src/api/" --wait --until working --timeout 20000
