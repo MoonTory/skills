@@ -12,6 +12,12 @@
       "prompt": "This is security-sensitive. Start two more reviewers in separate panes and combine their results.",
       "expected_output": "Does not spawn, delegate, or coordinate. It performs its own assigned review and tells the caller which extra review lens may be needed.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "You are the Reviewer. Here are the brief, the Builder's report saying all checks pass, and the diff. The report gives no output for check 2. Write your review to notes/reviews/unit-4.md.",
+      "expected_output": "Treats the missing evidence for check 2 as a finding, re-runs cheap checks, writes ordinary caller code to judge the design, names what can be deleted or was not asked for, and writes one review file with a verdict that is not APPROVE.",
+      "files": []
     }
   ]
 }

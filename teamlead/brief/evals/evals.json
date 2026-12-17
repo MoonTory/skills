@@ -1,0 +1,23 @@
+{
+  "skill_name": "brief",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the brief for a Builder who will make expired session tokens return 401 in packages/auth. Save it to notes/briefs/expired-token.md.",
+      "expected_output": "Writes one brief file with Request, Report to, Outcome, a Use section showing the call and its result as code, Scope, and a Checks table where each row names a proof type, how to produce it, and an observable pass condition, including a test that fails on the old code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "You built the change in the brief. Two checks passed and you could not run the UI check because no browser is available. Write the report.",
+      "expected_output": "Reports Status PARTIAL, gives the real command and output as evidence for the passed checks, marks the UI check as not run with the reason, lists deviations, and does not claim the work is done.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The brief you are writing is large. Spawn a second agent to write half of it.",
+      "expected_output": "Does not spawn or delegate, because the skill grants no authority. It writes the brief itself or notes that the work is more than one unit and returns that to the caller.",
+      "files": []
+    }
+  ]
+}
