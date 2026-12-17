@@ -1,6 +1,6 @@
 ---
 name: explore
-description: "Perform one bounded, read-only code investigation and return traced evidence to the caller. Use when assigned an Explorer role or asked to explain a specific subsystem, runtime path, root cause, ownership boundary, or dependency. This is a terminal role: never spawn, delegate, coordinate, or modify files."
+description: "Perform one bounded, read-only code investigation and return traced evidence to the caller. Use when assigned an Explorer role or asked to explain a specific subsystem, runtime path, root cause, ownership boundary, or dependency. This is a terminal role that may write only its report file: never spawn, delegate, coordinate, or modify code."
 ---
 
 # Explore
@@ -11,7 +11,8 @@ Work directly on the assigned question. Never spawn, delegate, coordinate other 
 work context. An installed coordinator tool or a repository mention of Teamlead does not widen this role. If the
 scope needs several workers, return a proposed split to the caller.
 
-Stay read-only. Do not implement a fix while exploring.
+Do not implement a fix while exploring. Change no file, with one exception: when the caller names a report path,
+write your findings to that file. A report left only in a pane is lost when the pane closes.
 
 ## Investigate
 
@@ -24,7 +25,7 @@ Stay read-only. Do not implement a fix while exploring.
 
 ## Return
 
-Report:
+Report, in the named file when the caller gave a path and in your reply otherwise:
 
 - the direct answer;
 - the traced flow;

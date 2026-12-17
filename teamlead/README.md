@@ -10,7 +10,7 @@ These belong only in a Lead, Teamlead, or Orchestrator profile.
 | Skill | Use |
 | --- | --- |
 | `orchestrator` | Authority gate, shared conventions, brief contract, and flow routing. Required by every coordinator flow. |
-| `ticket-flow` | Run a bounded change through exploration, planning, implementation, verification, and review. |
+| `ticket-flow` | Run a bounded change through a brief, a build with proof, verification, and independent review. |
 | `architect` | Compare concrete API and module shapes before implementation. |
 | `arena` | Run isolated attempts at one artifact, choose a base, and combine the best parts. |
 | `swarm` | Split independent coverage across terminal workers and return one report. |
@@ -28,17 +28,20 @@ of spawning or delegating.
 
 | Skill | Access | Deliverable |
 | --- | --- | --- |
-| `explore` | Read-only | Traced facts and source evidence. |
-| `plan` | Read-only | One bounded implementation contract. |
-| `build` | Assigned write scope | Implementation and validation evidence. |
-| `review` | Read-only | Findings and a verdict. |
+| `explore` | Read-only, plus one report file | Traced facts and source evidence. |
+| `plan` | Read-only, plus one brief file | One brief for the Builder, after any exploration it needs. |
+| `build` | Assigned write scope | Implementation and a report with proof for every check. |
+| `review` | Read-only, plus one review file | Findings, a design read, and a verdict. |
+
+Every profile also installs `brief`, the shared file format for briefs, reports, and reviews.
 
 Do not install `orchestrator`, coordinator flow skills, or `herdr` in a terminal worker profile. Running inside a
 Herdr pane does not make a worker a coordinator.
 
 ## Shared policy
 
-Coordinator skills load the one conventions file and brief template inside `orchestrator`. Terminal roles stay
+Coordinator skills load the one conventions file inside `orchestrator`. The `brief` skill holds the one format for
+briefs, reports, and reviews; install it in every profile, since it grants no authority. Terminal roles otherwise stay
 self-contained and intentionally repeat only the short no-delegation safety gate. There are no copied convention or
 brief files to keep in sync.
 
@@ -54,11 +57,11 @@ folders:
 npx skills add ./teamlead --list
 ```
 
-For a full coordinator profile, select `orchestrator`, the desired coordinator flows and utilities, and the four
-terminal role skills it may assign. Install the separate `herdr` skill only in coordinator profiles that run inside
+For a full coordinator profile, select `orchestrator`, `brief`, the desired coordinator flows and utilities, and the
+four terminal role skills it may assign. Install the separate `herdr` skill only in coordinator profiles that run inside
 Herdr.
 
-For a worker profile, select only `explore`, `plan`, `build`, or `review` as required. Add any task-specific
+For a worker profile, select `brief` and only the one of `explore`, `plan`, `build`, or `review` it needs. Add any task-specific
 integration skills separately; they do not grant delegation authority.
 
 From GitHub, use the full collection path:

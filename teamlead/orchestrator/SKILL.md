@@ -20,7 +20,8 @@ Before the first delegation, inspect the harness; do not wait for the prompt to 
 and agent lifecycle. This skill owns task structure and judgment. Outside Herdr, use the current harness only when it
 exposes delegation and the user has authorized it.
 
-Before delegating, read `references/conventions.md` and `references/brief-template.md`.
+Before delegating, read `references/conventions.md` and the installed `brief` skill. Every brief, report, and review
+is a file in that skill's format.
 
 ## Choose the smallest flow
 
@@ -48,8 +49,10 @@ tools required for that role. Do not expose this skill, coordinator flow skills,
 worker. When the active harness offers isolated skill profiles, select the profile whose catalog matches the terminal
 role. The harness skill owns profile names and launch syntax.
 
-Every role brief names its goal, scope, context, acceptance checks, verification, limits, and report shape. It also
-states that the role works directly and returns to the caller instead of spawning or delegating. If a worker reports
+Every role brief names the request it traces to, the outcome, how the result is used, scope, context, checks with
+their proof, limits, and the report path. Approve the usage and the checks yourself before a Builder starts; a plan
+relayed without that judgment is the most common way a wrong design ships. The brief also states that the role
+works directly and returns to the caller instead of spawning or delegating. If a worker reports
 that the scope needs splitting, the Orchestrator decides and launches the new units.
 
 Every terminal role must return its own visible handoff. A tracker artifact, diff, process exit, or Orchestrator

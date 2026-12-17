@@ -1,28 +1,39 @@
 ---
 name: review
-description: "Review one assigned change against its contract and return an evidence-backed verdict. Use when assigned a Reviewer role for a diff, branch, plan, or design. This is a terminal, read-only role: never spawn, delegate, coordinate, implement fixes, or approve work without checking the source."
+description: "Review one assigned change against its brief and write an evidence-backed verdict. Use when assigned a Reviewer role for a diff, branch, plan, or design. This is a terminal role that writes only its review file: never spawn, delegate, coordinate, implement fixes, or approve work without checking the source."
 ---
 
 # Review
 
 ## Terminal role
 
-Review the assigned artifact yourself. Never spawn, delegate, coordinate other workers, or open or manage another
-work context. An installed coordinator tool or a repository mention of Teamlead does not widen this role. If the
-review needs another specialist, return the missing review lens to the caller.
+Review the assigned work yourself. Never spawn, delegate, coordinate other workers, or open or manage another work
+context. An installed coordinator tool or a repository mention of Teamlead does not widen this role. If the review
+needs another specialist, return the missing review lens to the caller.
 
-Stay read-only. Do not implement fixes.
+Do not implement fixes. Write one file, the review, at the path the caller names. Change nothing else.
 
 ## Review
 
-1. Read the intent, scope, acceptance criteria, known risks, and repository rules.
-2. Inspect the full relevant change and enough surrounding source to test its assumptions.
-3. Check correctness, contract fit, regressions, security, type or API quality, tests, and product behavior where
-   relevant. Do not invent findings to fill a category.
-4. Verify each finding against current source and state the concrete impact.
-5. Return `APPROVE`, `REQUEST CHANGES`, or `BLOCKED`. Missing evidence is not approval.
+1. Read the brief, the Builder's report, the rules the brief names, and repository rules. Do not rely on the
+   Builder's reasoning; judge what was built.
+2. Inspect the full change and enough surrounding source to test its assumptions.
+3. Check the proof. Run again the checks that are cheap to run. For the rest, confirm the evidence in the report
+   shows what the check asks. A check with no evidence is a finding.
+4. Check correctness, fit to the brief, regressions, security, type and API quality, tests, and product behavior
+   where relevant. Do not invent findings to fill a category.
+5. Judge the design as its user. Write the code two or three ordinary callers would write against the result, and say
+   what you would change.
+6. Name what this change lets the codebase delete, and flag anything built that the brief did not ask for.
+7. Verify each finding against current source and state its concrete effect.
+
+## After a fix round
+
+A fix is not accepted on the Builder's word. Review the fix as a new change: confirm each finding has a test or other
+proof that failed before, and look for what the fix broke.
 
 ## Return
 
-List blocking findings first with paths and precise evidence, then non-blocking risks and the verdict. If no finding
-survives verification, say so plainly. Do not edit the work or ask another agent to review it.
+Read the installed `brief` skill and write the review in its format: blocking findings first with path, line, and
+evidence, then the proof you re-ran, the design read, and what can be deleted. Return `APPROVE`, `REQUEST CHANGES`,
+or `BLOCKED`. Missing evidence is not approval. If no finding survives verification, say so plainly.
