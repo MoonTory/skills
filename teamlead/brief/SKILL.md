@@ -34,7 +34,8 @@ Do not touch: paths another worker or the caller owns
 Commits:      none | by explicit path only
 
 ## Context
-Facts the worker needs, each with a path. Decisions already made and who made them. Rules to read before editing.
+Facts the worker needs, each with a path. Decisions already made and who made them. Rules and traits to read
+before editing.
 
 ## Checks
 | # | Check | Proof | How | Pass when |
@@ -62,6 +63,8 @@ proof, how to produce it, and what must be seen for it to pass.
 | `ui` | Screenshots at the named sizes and states, plus any value the check names, read from the page. |
 | `inspect` | The path and lines a reader opens to confirm it. Use only when nothing can be run. |
 | `human` | Nothing from the worker. The named person looks; the worker says what to look at. |
+
+For a `ui` check, follow `references/proof-ui.md`.
 
 Prefer the proof that runs the real thing. Use `inspect` and `human` when no cheaper proof exists, not to avoid
 writing one. If the worker cannot produce a proof with the tools it has, the brief says who will.
@@ -107,7 +110,7 @@ A Reviewer writes one file at its own `Report to` path.
 Verdict: APPROVE | REQUEST CHANGES | BLOCKED
 
 ## Findings
-Blocking first. Each has a path and line, what is wrong, and what it causes. Name the rule when one applies.
+Blocking first. Each has a path and line, what is wrong, and what it causes. Cite a broken trait as `trait:<name>`.
 
 ## Proof
 Which checks the reviewer ran again, and which reports it took on trust.

@@ -33,7 +33,9 @@ of spawning or delegating.
 | `build` | Assigned write scope | Implementation and a report with proof for every check. |
 | `review` | Read-only, plus one review file | Findings, a design read, and a verdict. |
 
-Every profile also installs `brief`, the shared file format for briefs, reports, and reviews.
+Every profile also installs `brief`, the shared file format for briefs, reports, and reviews. It carries the proof
+recipe for UI checks. Install `trait` wherever traits are written; Builders and Reviewers apply a repository's traits
+without it.
 
 Do not install `orchestrator`, coordinator flow skills, or `herdr` in a terminal worker profile. Running inside a
 Herdr pane does not make a worker a coordinator.

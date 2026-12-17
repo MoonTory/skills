@@ -17,6 +17,7 @@
 | `build` | local terminal implementation role extracted from the ticket flow |
 | `review` | local terminal review role extracted from `interrogate` |
 | `brief` | local; replaces the brief template that lived in `orchestrator` |
+| `trait` | local |
 | `architect` | `architect` |
 | `arena` | `arena` |
 | `swarm` | `swarm` |
