@@ -13,7 +13,8 @@ needs splitting or a new decision, stop at a safe point and return it to the cal
 
 ## Implement
 
-1. Read repository rules, the full brief, the rules it names, relevant source, and dirty state.
+1. Read repository rules, the full brief, the rules it names, relevant source, and dirty state. When the repository
+   keeps traits in `.agents/traits/`, read the ones whose subject matches each file before you edit it.
 2. Confirm the paths you own and preserve unrelated changes.
 3. Make the smallest change that satisfies the checks. Trace every change to a line of the brief; if you want to add
    something it did not ask for, put it in the report as a suggestion and do not build it.

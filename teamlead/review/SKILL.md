@@ -25,7 +25,10 @@ Do not implement fixes. Write one file, the review, at the path the caller names
 5. Judge the design as its user. Write the code two or three ordinary callers would write against the result, and say
    what you would change.
 6. Name what this change lets the codebase delete, and flag anything built that the brief did not ask for.
-7. Verify each finding against current source and state its concrete effect.
+7. When the repository keeps traits in `.agents/traits/`, check the change against the ones whose subject matches.
+   Report a breach as `trait:<name>` with path and line. A breach the trait's `applicability` excuses is not a
+   finding.
+8. Verify each finding against current source and state its concrete effect.
 
 ## After a fix round
 

@@ -1,0 +1,17 @@
+{
+  "skill_name": "trait",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Three reviews in a row flagged functions that return a partial result and a warning when one step fails. Write a trait for it.",
+      "expected_output": "Writes one file in .agents/traits/ with name, subject, requirement, applicability, and purpose in frontmatter, plus one Avoid and one Prefer example. The requirement states a single rule, applicability names where it does not apply, and the purpose cites the repeated review finding.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write a trait that says lines must be at most 100 characters.",
+      "expected_output": "Declines to write a trait because a formatter or linter can enforce the rule, and says to configure that instead.",
+      "files": []
+    }
+  ]
+}
