@@ -13,13 +13,14 @@ def has_field(text: str, field: str) -> bool:
         rf"^\s*#{{1,6}}\s*{name}\b",
         rf"^\s*\*\*{name}\*\*\s*:?.*$",
         rf"^\s*{name}\s*:?[ \t]*$",
+        rf"^\s*{name}\s*:[ \t]*\S",
     ]
     return any(re.search(pattern, text, re.IGNORECASE | re.MULTILINE) for pattern in patterns)
 
 
 def main() -> int:
     script = waitlib.Script("brief-check", timeout=30)
-    script.parser.add_argument("--require", default="goal,scope,acceptance,verify,report,timebox")
+    script.parser.add_argument("--require", default="request,report to,outcome,scope,checks")
     args = script.parse()
     if not args.brief:
         script.fail(waitlib.EXIT_GONE, "missing", {"fields": ["brief"]})

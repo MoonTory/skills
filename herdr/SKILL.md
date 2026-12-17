@@ -184,17 +184,26 @@ each track's teamlead and workers in that tab.
 tab and pane ids are live ids. after a close, restart, or long handoff, resolve them again with `tab list` and
 `pane list` before placing more work.
 
-## spawn a Claude builder (default)
+## choose the agent and model
 
-Claude Code is the default agent for delegated work unless the user or workflow names another. Launch it as a
-persistent interactive process in its pane, named so peers can find it. use only these Claude models:
+model names change faster than this skill, so it holds none. read the model policy before the first launch:
 
-- `claude-fable-5-1` (Fable 5.1): the hardest problems and work where taste is the main risk.
-- `claude-opus-5-5` (Opus 5.5): the default builder.
-- `claude-sonnet-5-5` (Sonnet 5.5): small, well-specified edits and cheap second opinions.
+1. `~/.config/agents/models.local.md` when it exists (this machine's own choice), otherwise
+2. `~/.config/agents/models.md` (the user's policy), otherwise
+3. the repository's instructions.
+
+the policy names the default agent, the model for each kind of work, and the launch flags. follow it exactly; do not
+substitute a model you remember. when no policy exists, launch the agent without `--model` so its own configured
+default applies, and say so in your report. the examples below write `<model>` where the policy's choice goes.
+
+choose the least costly model the policy allows for the work. never restart a running worker only to change its model.
+
+## spawn a Claude agent
+
+Launch Claude Code as a persistent interactive process in its pane, named so peers can find it.
 
 ```bash
-herdr pane run "$NEW_PANE" "cd <worktree> && claude --model claude-opus-5-5 --effort medium --permission-mode auto -n <name>"
+herdr pane run "$NEW_PANE" "cd <worktree> && claude --model <model> --effort medium --permission-mode auto -n <name>"
 ```
 
 Send the task through Claude's session messaging, not by typing into the pane: `ListAgents` to confirm the name, then
@@ -202,9 +211,7 @@ Send the task through Claude's session messaging, not by typing into the pane: `
 Keep the brief in a file and send a one-line pointer. The builder messages back when it finishes, so there is no
 settle loop and no pane polling. Send follow-ups to the same name. Close the pane when its report is accepted.
 
-## spawn a pi agent (optional)
-
-Use pi only when the user or workflow selects it.
+## spawn a pi agent
 
 always start pi as a persistent interactive process in its pane — run `pi` (optionally with `--model` and `--tools`) with no prompt argument, then send tasks to the pane. never use `pi -p "<prompt>"` or pass the task on the command line: one-shot mode exits after one response and may remove the pane, preventing follow-ups.
 
@@ -216,19 +223,17 @@ selects skills and may also carry MCP servers, such as a role's Linear identity;
 separate launch controls. `--tools <list>` is an allowlist and removes every MCP tool as well; a role that must keep an MCP
 server uses `--exclude-tools <list>` instead.
 
-always specify codex models with the full `openai-codex/` provider prefix. a bare model such as `gpt-6-astra` can resolve to another provider and fail with a misleading missing-api-key error. use only the gpt-6 models:
+always give pi a model with its full provider prefix, such as `openai-codex/<name>`. a bare model name can resolve
+to another provider and fail with a misleading missing-api-key error. `pi --list-models` shows what is available.
+omit `--model` to use pi's configured default.
 
-- `openai-codex/gpt-6-astra`: the hardest planning, architecture, and debugging.
-- `openai-codex/gpt-6.1-sol`: pi's default; everyday implementation and technical review.
-- `openai-codex/gpt-6-sol`: a fallback when `gpt-6.1-sol` is unavailable.
-- `openai-codex/gpt-6-luna`: bulk, mechanical work with a clear spec.
-
-use `pi --list-models | grep '^openai-codex'` to verify this list if model availability may have changed. omit `--model` to use pi's configured default.
+pi agents cannot message another session. give every pi worker a report path in its brief and wait on the file, as
+shown in "wait for report files"; do not rely on reading its pane.
 
 ```bash
 NEW_PANE=$(herdr pane split 1-2 --direction right --no-focus | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["pane"]["pane_id"])')
 
-herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model openai-codex/gpt-6.1-sol --tools read,grep,find,ls"
+herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model <model> --tools read,grep,find,ls"
 
 # agent_status can become idle before the TUI is ready to accept submitted input.
 # Wait for a startup marker as well as idle before sending the task.
@@ -255,6 +260,18 @@ The selected process must receive the same terminal-role isolation as Pi: one ro
 brief, the matching identity-bearing profile when the workflow defines one, and the smallest tool set. Herdr owns
 placement and process life; the active workflow owns the role profile and tool policy. Do not invent an unrestricted
 fallback merely because another agent's CLI uses different flags.
+
+## wait for report files
+
+when workers write report files, arm one wait for all of them instead of one wait per pane. run it in the
+background and act when it returns:
+
+```bash
+~/.agents/skills/agent-scripts/scripts/wait-reports --glob '<notes>/reports/*-report.md' --timeout 1500
+```
+
+it returns when a matching file is created or changed, and times out as a heartbeat. on the heartbeat, check each
+worker's status once, then arm the wait again. never poll panes in a loop.
 
 ## wait for output
 
@@ -416,7 +433,7 @@ start pi interactively (never `pi -p`) so the agent stays alive for follow-ups:
 
 ```bash
 NEW_PANE=$(herdr pane split 1-2 --direction down --no-focus | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["pane"]["pane_id"])')
-herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model openai-codex/gpt-6.1-sol --tools read,grep,find,ls"
+herdr pane run "$NEW_PANE" "pi --no-skills --profile review --model <model> --tools read,grep,find,ls"
 herdr pane wait-output "$NEW_PANE" --match "Pi can explain its own features" --timeout 15000
 herdr agent wait "$NEW_PANE" --until idle --timeout 10000
 herdr agent prompt "$NEW_PANE" "review the test coverage in src/api/" --wait --until working --timeout 20000
@@ -455,6 +472,11 @@ herdr pane read 1-1 --source recent --lines 100
   character, it was a suggestion.
 - when a Claude launch fails, read the new session's jsonl under `~/.claude/projects/<dir>/` instead of opening probe
   panes.
+
+- a pi pane cannot take a new agent after `/quit`; herdr answers `agent_not_found`. open a fresh pane for the next
+  agent.
+- zsh does not split an unquoted `$var` into words. loop over an array (`for pane in "${panes[@]}"`) or pass ids as
+  separate arguments; a space-separated string in one variable reaches herdr as a single bad id.
 
 ## notes
 

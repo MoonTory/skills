@@ -23,6 +23,8 @@ use it.
 - `wait-merged`: `watching`
 - `wait-review`: `watching`, `thread`, `thread-resolved`
 
+`wait-reports` reads the file system directly and runs no command; its fixtures hold ordered `snapshots`.
+
 A consumer that arms a script under a line-by-line monitor gets one notification per line. Silence never means
 success.
 
@@ -62,12 +64,13 @@ Choose markers that do not appear in the command sent to the pane so the intende
   With `--claude` the status still decides: once the agent leaves working it polls the screen for `--marker`
   (default `deviations`) until the deadline to confirm the report, so a marker echoed with the brief while the
   agent works never settles the wait, and a missing marker reports a timeout with `marker` false.
+- `wait-reports` waits for a new or changed file matching `--glob` (repeatable); files present at the start do not count. One wait covers every worker that writes a report file, including agents that cannot message back. Exits 0 report, or 3 timeout; treat the timeout as a heartbeat and check each worker.
 - `wait-any` waits for the first of several agents; exits 0 settled, 2 all panes gone, 3 timeout, or 4 tool failure.
 - `agent-probe` reports state and session activity without prompting; exits 0 probe, 2 pane gone, or 4 tool failure.
 - `agent-answer` prints the last assistant reply; exits 0 answer or truncated, 2 no reply or pane, or 4 tool failure.
 - `agent-task` waits for startup (pi banner, or for `--claude` the `❯` prompt line or the `auto mode on` / `accept edits on` footer; ceiling `--timeout` capped at 60 s, 30 s when `--timeout 0`), prompts once, and waits for settle; `--timeout 0` returns after the prompt with the current status; exits 0 settled, 2 gone or blocked, 3 timeout, or 4 prompt/tool failure.
 - `close-track` closes all safe panes in a tab; exits 0 closed, 2 busy or gone, or 4 tool failure.
-- `brief-check` checks required brief fields; exits 0 valid, 2 missing fields or file, or 4 tool failure.
+- `brief-check` checks a brief for the fields of the `brief` skill format (`Request`, `Report to`, `Outcome`, `Scope`, `Checks`); exits 0 valid, 2 missing fields or file, or 4 tool failure.
 - `wait-ci` waits for PR or commit checks; exits 0 green or red, 2 closed or head changed, 3 timeout or no run, or 4 tool failure.
 - `wait-merged` waits for a PR merge; exits 0 merged, 2 closed, 3 timeout, or 4 tool failure.
 - `wait-branch-gone` waits for remote branch deletion; exits 0 gone, 2 absent, 3 timeout, or 4 tool failure.

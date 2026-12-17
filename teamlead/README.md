@@ -47,8 +47,9 @@ briefs, reports, and reviews; install it in every profile, since it grants no au
 self-contained and intentionally repeat only the short no-delegation safety gate. There are no copied convention or
 brief files to keep in sync.
 
-Herdr owns pane, tab, process, model-ID, and agent lifecycle mechanics. Teamlead owns roles, task structure, briefs,
-evidence, and judgment. Exact model names and launch commands do not live in Teamlead.
+Herdr owns pane, tab, process, and agent lifecycle mechanics. Teamlead owns roles, task structure, briefs, evidence,
+and judgment. No skill names a model: the user's policy file at `~/.config/agents/models.md` does, and the harness
+skill reads it.
 
 ## Installation
 

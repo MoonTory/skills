@@ -21,7 +21,7 @@ class BriefCheckTests(unittest.TestCase):
     def test_missing_two(self):
         result = run("missing_two")
         self.assertEqual(result.returncode, 2)
-        self.assertEqual(json.loads(result.stdout)["detail"]["fields"], ["verify", "timebox"])
+        self.assertEqual(json.loads(result.stdout)["detail"]["fields"], ["report to", "checks"])
 
 
 if __name__ == "__main__":

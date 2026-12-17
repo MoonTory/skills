@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+import glob
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import waitlib
+
+
+def main() -> int:
+    script = waitlib.Script("wait-reports", timeout=1500, interval=30)
+    script.parser.add_argument("--glob", action="append", required=True)
+    args = script.parse()
+    script.target = "files:" + ",".join(args.glob)
+    runner = waitlib.Runner(args.fixture)
+    fixture_snapshots = iter(runner.fixture.get("snapshots", []))
+
+    def snapshot() -> dict[str, float]:
+        if runner.is_fixture:
+            return dict(next(fixture_snapshots))
+        found: dict[str, float] = {}
+        for pattern in args.glob:
+            for path in glob.glob(os.path.expanduser(pattern), recursive=True):
+                try:
+                    found[path] = os.stat(path).st_mtime
+                except OSError:
+                    pass
+        return found
+
+    baseline = snapshot()
+    deadline = script.started + max(0, args.timeout)
+    while True:
+        remaining = deadline - script.clock.now()
+        if remaining <= 0:
+            script.fail(waitlib.EXIT_TIMEOUT, "timeout", {"watched": len(baseline)})
+        script.clock.sleep(min(args.interval, remaining))
+        script.note("poll " + script.target)
+        current = snapshot()
+        changed = sorted(path for path, mtime in current.items() if baseline.get(path) != mtime)
+        if changed:
+            script.emit("report", {"files": changed, "new": sorted(set(changed) - set(baseline))})
+            return 0
+
+
+if __name__ == "__main__":
+    main()

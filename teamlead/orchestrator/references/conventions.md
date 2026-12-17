@@ -16,8 +16,8 @@ widen a terminal brief.
 
 ## Model choice
 
-Follow the current repository or user model policy. Exact model names, provider IDs, and launch commands belong to
-the active harness skill. Choose the least costly model that can handle the work; use stronger reasoning for hard
+Follow the user's model policy, then the repository's. The active harness skill says where the policy lives and owns
+launch commands. No Teamlead skill names a model. Choose the least costly model that can handle the work; use stronger reasoning for hard
 architecture, security, and technical review, and stronger product judgment for user-facing work. Use different
 model families only when independent blind spots justify the cost.
 
@@ -29,7 +29,12 @@ harness's delegation tools only when they are available and the task permits del
 
 ## Ownership and safety
 
-- Use one writer per file set and one writer per worktree or branch.
+- Use one writer per file set. Prefer one writer per worktree or branch.
+- When several Builders share one worktree, they share one git index. Each commits only by explicit path, never with
+  `git add -A` or `git commit -a`, and never amends. Builders that touch the same package run one after another, not
+  at once.
+- Files that several Builders regenerate (lockfiles, snapshots, generated docs, changesets) belong to the
+  Orchestrator. Builders leave them uncommitted and say so in their report; the Orchestrator commits them once.
 - Preserve user changes and unrelated dirty files.
 - Human approval stays human. Agents may request it but not grant it.
 - The Orchestrator decides whether a report proves completion.
@@ -37,6 +42,17 @@ harness's delegation tools only when they are available and the task permits del
   and plain work scope in commits and user reports.
 - Keep temporary briefs, handoffs, and checkpoints in harness state or a scratch directory outside the repository
   unless the user explicitly asks the project to own them.
+
+## Briefs and reports
+
+The unit of work is three files in the `brief` skill's format: the brief, the worker's report, and the review. Keep
+them together in one notes folder per program, outside the repository. A worker that cannot message its caller is
+still reachable through its report file; wait on the files, not on the pane.
+
+Judge every design before relaying it. An Explorer's or Planner's proposal is evidence. Write the usage yourself and
+ask what the simpler shape is before a Builder starts.
+
+Keep status updates to the user few: report a decision needed, a result, or a blocker, not each step.
 
 ## Product and UI work
 
